@@ -196,7 +196,6 @@ def get_vars_with_dashes(vars_list):
 
 
 def validate_dashes(context):
-    all_keys = get_all_nested_keys([], context)
     dashes = get_vars_with_dashes(all_keys)
     if len(dashes) != 0:
         raise RuntimeError('Variable names should never include dashes, '

@@ -183,12 +183,12 @@ def load_context_section(section):
 
 
 def get_all_nested_keys(result, d):
+
+    return result
     for key, value in d.items():
         result.append(key)
         if isinstance(d[key], dict):
             get_all_nested_keys(result, d[key])
-
-    return result
 
 
 def get_vars_with_dashes(vars_list):

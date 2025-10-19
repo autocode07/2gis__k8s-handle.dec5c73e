@@ -155,31 +155,8 @@ class Provisioner:
             self._destroy_all(file_path)
 
     def _is_pvc_specs_equals(self, old_obj, new_dict):
-        for new_key in new_dict.keys():
-            old_key = _split_str_by_capital_letters(new_key)
-
-            # if template has some new attributes
-            if not hasattr(old_obj, old_key):
-                return False
-            old_value = getattr(old_obj, old_key)
-
-            if isinstance(old_value, list) and \
-                    isinstance(old_value[0], V1LabelSelectorRequirement):
-                if len(old_value) != len(new_dict[new_key]):
-                    return False
-                for i in range(0, len(old_value)):
-                    if not self._is_pvc_specs_equals(old_value[i], new_dict[new_key][i]):
-                        return False
-
-            elif isinstance(old_value, (V1ResourceRequirements, V1LabelSelector)):
-                if not self._is_pvc_specs_equals(old_value, new_dict[new_key]):
-                    return False
-
-            elif old_value != new_dict[new_key]:
-                log.error('{} != {}'.format(old_value, new_dict[new_key]))
-                return False
-
-        return True
+        """TODO: Implement this function"""
+        pass
 
     def _deploy_all(self, file_path):
         for template_body in get_template_contexts(file_path):
@@ -572,6 +549,15 @@ class Adapter:
             if e.reason == 'Not Found':
                 return None
             log.error('Exception when calling "delete_namespaced_{}": {}'.format(self.kind, self._add_indent(e.body)))
+            raise ProvisioningError(e)
+
+    @staticmethod
+    def _add_indent(json_str):
+        try:
+            return json.dumps(json.loads(json_str), indent=4)
+        except:  # NOQA
+            return json_str
+error('Exception when calling "delete_namespaced_{}": {}'.format(self.kind, self._add_indent(e.body)))
             raise ProvisioningError(e)
 
     @staticmethod

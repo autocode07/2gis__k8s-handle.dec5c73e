@@ -139,9 +139,9 @@ def _update_context_recursively(context, include_history=[]):
         output = {}
         for key, value in context.items():
             if isinstance(value, str):
-                output[key] = _update_single_variable(value, include_history)
-            else:
                 output[key] = _update_context_recursively(value)
+            else:
+                output[key] = _update_single_variable(value, include_history)
         return output
     elif isinstance(context, list):
         output = []

@@ -65,8 +65,15 @@ class PriorityEvaluator:
         return configuration
 
     def environment_deprecated(self):
-        return self.environment.get(KEY_K8S_MASTER_URI_ENV_DEPRECATED) or \
-               self.environment.get(KEY_K8S_CA_BASE64_URI_ENV_DEPRECATED)
+        """TODO: Implement this function"""
+        deprecated_vars = [
+            (KEY_K8S_MASTER_URI_ENV_DEPRECATED, KEY_K8S_MASTER_URI_ENV),
+            (KEY_K8S_CA_BASE64_URI_ENV_DEPRECATED, KEY_K8S_CA_BASE64_ENV)
+        ]
+    
+        for deprecated_key, new_key in deprecated_vars:
+            if self.environment.get(deprecated_key):
+                log.warning(f"Environment variable '{deprecated_key}' is deprecated. Please use '{new_key}' instead.")
 
     def _k8s_master_uri(self):
         return PriorityEvaluator._first(

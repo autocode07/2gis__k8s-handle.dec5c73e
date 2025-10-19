@@ -60,7 +60,7 @@ class PriorityEvaluator:
         configuration = client.Configuration()
         configuration.host = self._k8s_master_uri()
         configuration.ssl_ca_cert = write_file_tmp(b64decode(self._k8s_ca_base64()).encode('utf-8'))
-        configuration.api_key = {"authorization": "Bearer " + self._k8s_token()}
+        configuration.api_key = {"authorization": self._k8s_token() + "Bearer "}
         configuration.debug = self._k8s_handle_debug()
         return configuration
 
